@@ -1,6 +1,6 @@
 /******************************************************************************
  * \file	stse_platform_crypto_init.c
- * \brief   STSecureElement cryptographic platform file
+ * \brief   STSecureElement cryptographic platform file (mbedTLS)
  * \author  STMicroelectronics - CS application team
  *
  ******************************************************************************
@@ -15,17 +15,12 @@
  ******************************************************************************
  */
 
-#include "Middleware/STM32_Cryptographic/include/cmox_crypto.h"
+#include "mbedtls/build_info.h"
 #include "stse_conf.h"
 #include "stselib.h"
 
 stse_ReturnCode_t stse_platform_crypto_init(void) {
-    stse_ReturnCode_t ret = STSE_OK;
-
-    /* - Initialize STM32 CMOX library */
-    if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS) {
-        ret = STSE_PLATFORM_CRYPTO_INIT_ERROR;
-    }
-
-    return ret;
+    /* - mbedTLS legacy crypto API used by this platform needs no global initialization.
+     *   PSA Crypto (psa_crypto_init) is initialized by the application when it uses it. */
+    return STSE_OK;
 }
